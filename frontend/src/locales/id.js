@@ -255,6 +255,7 @@ export default {
   "{0} protein meals a day": "{0} makanan berprotein per hari",
   "{0} activity imported": "{0} aktivitas diimpor",
   "{0} activities imported": "{0} aktivitas diimpor",
+  "Existing activities updated from the file: {0}": "Aktivitas yang ada diperbarui dari file: {0}",
   "{0} day logged in openNutrition": "{0} hari tercatat di openNutrition",
   "{0} days logged in openNutrition": "{0} hari tercatat di openNutrition",
   "Run": "Lari",

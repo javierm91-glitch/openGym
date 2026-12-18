@@ -96,7 +96,9 @@ const list: { <T>(v: T[] | null | undefined): T[]; (v: unknown): Item[] } = (v: 
 // dayPhotos is a progress photo filed under a day (lib/day-photos.js), one entry per photo.
 // recoverySessions is a sauna or an ice bath (lib/recovery-sessions.js), one entry per session;
 // gymNotes a note pinned at one gym, journalFolders a saved journal filter (lib/journal.js),
-// activities a run or a football match (lib/activities.js), one entry per session.
+// activities a run or a football match (lib/activities.js), one entry per session. A ride read
+// from a .fit or .gpx file carries its power, heart rate, climb, route and track inside its entry
+// (lib/ride-track.js), so it merges whole with it, by the entry's own _ts: nothing per field.
 export const STAMPED_MAPS: string[] = ['balanceOverrides', 'loadKind', 'plates', 'dbLoad', 'dumbbells', 'stackWeights', 'exUnit', 'dayNotes', 'dayPhotos', 'exMerged', 'exGym', 'sessionTargets', 'exMedia', 'recoverySessions', 'gymNotes', 'journalFolders', 'dayForm', 'activities']
 
 /** The copy with the later `_ts`; on a tie the first argument (callers pass local first). */

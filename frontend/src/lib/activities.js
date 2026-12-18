@@ -19,11 +19,16 @@
 //   S.activities = { '<id>': { d: '2026-11-06', sport: 'run', min: 42, km?: 8.1, at?: ms, title?: '…',
 //                              src: 'hc' | 'ah' | 'import' | 'manual' | 'or', _ts }, … }
 //
+// One read from a .fit or .gpx file (lib/ride-file.js) carries more, all optional: power, heart
+// rate, cadence and climb in summary, the route and a small track for charts (lib/ride-track.js
+// lists them, readRideFields keeps them). The entry syncs whole, by its _ts, like any other.
+//
 // A removal is a stamped empty entry (`{ _ts }`), never a deleted key, so it syncs. An entry that
 // came from the health store keeps its id (derived from the store's own id), so reading it again
 // never makes a second one, and a removed one is never brought back (the stamp stays).
 import { NOTE_MAX } from './history.ts'
 import { hashId } from './weigh-ins.js'
+import { readRideFields } from './ride-track.js'
 
 export const SPORTS = ['run', 'ride', 'swim', 'hike', 'row', 'ski', 'football', 'racket', 'ball', 'climb', 'fight', 'yoga', 'dance', 'other']
 export const SPORT_LABEL = {
@@ -84,6 +89,7 @@ export function readActivity(entry) {
     ...(title ? { title } : {}),
     ...(note ? { note } : {}),
     src: SOURCES.includes(entry.src) ? entry.src : 'manual',
+    ...readRideFields(entry),
   }
 }
 
@@ -445,4 +451,38 @@ export function mergeImportedActivities(S, list, now = Date.now()) {
   }
   if (n) S.activities = map
   return n
+}
+
+/**
+ * Activities read from ride files (lib/ride-file.js) into S.activities (mutates S). A new one is
+ * added. One already here by its id (or removed) is left alone. The same session already here
+ * from another source (Health Connect, a Strava archive: same sport, start within five minutes)
+ * that has no file data yet gets the file's numbers, route and track added, its own title, note
+ * and day kept. Returns { added, enriched }.
+ */
+export function mergeRideImports(S, list, now = Date.now()) {
+  const map = isMap(S.activities) ? S.activities : {}
+  let added = 0, enriched = 0
+  for (const { id, ...a } of Array.isArray(list) ? list : []) {
+    if (!id || Object.hasOwn(map, id)) continue
+    const clean = readActivity(a)
+    if (!clean) continue
+    const twin = clean.at > 0 && Object.entries(map).find(([, e]) => {
+      const x = readActivity(e)
+      return x && x.sport === clean.sport && x.at > 0 && Math.abs(x.at - clean.at) < SAME_START_MS
+    })
+    if (twin) {
+      const [tid, e] = twin
+      if (readActivity(e).fmt) continue
+      const { d, title, note, src, ...rest } = clean // eslint-disable-line no-unused-vars
+      map[tid] = { ...readActivity(e), ...rest, ...(readActivity(e).title ? {} : title ? { title } : {}), _ts: now }
+      enriched++
+      continue
+    }
+    if (clean.at > 0 && overlapsWorkout(S, clean.at, clean.at + clean.min * 60e3)) continue
+    map[id] = { ...clean, _ts: now }
+    added++
+  }
+  if (added || enriched) S.activities = map
+  return { added, enriched }
 }

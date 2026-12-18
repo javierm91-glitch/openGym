@@ -255,6 +255,7 @@ export default {
   "{0} protein meals a day": "Napi {0} fehérjés étkezés",
   "{0} activity imported": "{0} tevékenység importálva",
   "{0} activities imported": "{0} tevékenység importálva",
+  "Existing activities updated from the file: {0}": "Meglévő tevékenységek frissítve a fájlból: {0}",
   "{0} day logged in openNutrition": "{0} nap rögzítve az openNutritionben",
   "{0} days logged in openNutrition": "{0} nap rögzítve az openNutritionben",
   "Run": "Futás",

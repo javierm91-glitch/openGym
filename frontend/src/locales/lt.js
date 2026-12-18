@@ -255,6 +255,7 @@ export default {
   "{0} protein meals a day": "Baltyminių valgių per dieną: {0}",
   "{0} activity imported": "Importuota {0} veikla",
   "{0} activities imported": {"one": "Importuota {0} veikla", "few": "Importuotos {0} veiklos", "many": "Importuota {0} veiklų", "other": "Importuota {0} veiklos"},
+  "Existing activities updated from the file: {0}": "Esamos veiklos atnaujintos iš failo: {0}",
   "{0} day logged in openNutrition": "{0} diena įrašyta openNutrition",
   "{0} days logged in openNutrition": {"one": "{0} diena įrašyta openNutrition", "few": "{0} dienos įrašytos openNutrition", "many": "{0} dienų įrašyta openNutrition", "other": "{0} dienos įrašyta openNutrition"},
   "Run": "Bėgimas",

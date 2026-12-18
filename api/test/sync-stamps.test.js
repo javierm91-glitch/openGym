@@ -461,3 +461,15 @@ test('highestStamp reads bodyweight and measurements entry timestamps', () => {
   assert.equal(highestStamp({ bodyweight: [{ d: '2026-10-01', w: 80, t: 15 }] }), 15);
   assert.equal(highestStamp({ measurements: [{ d: '2026-10-02', waist: 80, t: 22 }] }), 22);
 });
+
+test('a ride read from a file keeps its power, route and track through a PUT', () => {
+  const cur = stored();
+  const next = clone(cur);
+  const ride = {
+    d: '2026-06-06', sport: 'ride', min: 95, km: 52.3, at: NOW - 9e6, src: 'import', fmt: 'fit', np: 228, avgHr: 142, elevUpM: 830,
+    route: '_p~iF~ps|U_ulLnnqC', track: { t: [0, 60], pw: [180, null], hr: [130, 145] }, _ts: NOW - 1000,
+  };
+  next.activities = { fabc: clone(ride) };
+  const out = stampPut(cur, next, { now: NOW });
+  assert.deepEqual(out.activities.fabc, ride);
+});

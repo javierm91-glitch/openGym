@@ -245,6 +245,7 @@ export default {
   "{0} protein meals a day": "{0} ארוחות חלבון ליום",
   "{0} activity imported": "{0} פעילות יובאה",
   "{0} activities imported": "יובאו {0} פעילויות",
+  "Existing activities updated from the file: {0}": "פעילויות קיימות עודכנו מהקובץ: {0}",
   "{0} day logged in openNutrition": "{0} יום מתועד ב-openNutrition",
   "{0} days logged in openNutrition": "{0} ימים מתועדים ב-openNutrition",
   "Run": "ריצה",

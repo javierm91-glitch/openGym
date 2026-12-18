@@ -255,6 +255,7 @@ export default {
   "{0} protein meals a day": "{0} proteinmåltider per dag",
   "{0} activity imported": "{0} aktivitet importerad",
   "{0} activities imported": "{0} aktiviteter importerade",
+  "Existing activities updated from the file: {0}": "Befintliga aktiviteter uppdaterade från filen: {0}",
   "{0} day logged in openNutrition": "{0} dag loggad i openNutrition",
   "{0} days logged in openNutrition": "{0} dagar loggade i openNutrition",
   "Run": "Löpning",

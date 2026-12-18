@@ -3855,6 +3855,7 @@ export default {
   "{0} protein meals a day": "1日{0}回のタンパク質食",
   "{0} activity imported": "{0}件のアクティビティを取り込みました",
   "{0} activities imported": "{0}件のアクティビティを取り込みました",
+  "Existing activities updated from the file: {0}": "ファイルから既存のアクティビティを更新しました: {0}",
   "{0} day logged in openNutrition": "openNutritionで{0}日分を記録",
   "{0} days logged in openNutrition": "openNutritionで{0}日分を記録",
   "Run": "ラン",

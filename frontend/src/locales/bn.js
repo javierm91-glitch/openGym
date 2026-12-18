@@ -255,6 +255,7 @@ export default {
   "{0} protein meals a day": "দিনে {0}টি প্রোটিনযুক্ত খাবার",
   "{0} activity imported": "{0}টি কার্যকলাপ ইমপোর্ট হয়েছে",
   "{0} activities imported": "{0}টি কার্যকলাপ ইমপোর্ট হয়েছে",
+  "Existing activities updated from the file: {0}": "ফাইল থেকে বিদ্যমান কার্যকলাপ আপডেট হয়েছে: {0}",
   "{0} day logged in openNutrition": "openNutrition-এ {0} দিন লেখা",
   "{0} days logged in openNutrition": "openNutrition-এ {0} দিন লেখা",
   "Run": "দৌড়",

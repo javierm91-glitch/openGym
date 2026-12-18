@@ -5882,6 +5882,7 @@ export default {
   "{0} protein meals a day": "{0} àpats proteics al dia",
   "{0} activity imported": "S'ha importat {0} activitat",
   "{0} activities imported": "S'han importat {0} activitats",
+  "Existing activities updated from the file: {0}": "Activitats existents actualitzades des del fitxer: {0}",
   "{0} day logged in openNutrition": "{0} dia registrat a openNutrition",
   "{0} days logged in openNutrition": "{0} dies registrats a openNutrition",
   "Run": "Córrer",

@@ -255,6 +255,7 @@ export default {
   "{0} protein meals a day": "每天 {0} 顿高蛋白餐",
   "{0} activity imported": "已导入 {0} 项活动",
   "{0} activities imported": "已导入 {0} 项活动",
+  "Existing activities updated from the file: {0}": "已从文件更新现有活动：{0}",
   "{0} day logged in openNutrition": "在 openNutrition 记录了 {0} 天",
   "{0} days logged in openNutrition": "在 openNutrition 记录了 {0} 天",
   "Run": "跑步",
