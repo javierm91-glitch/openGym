@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { DEMO } from './lib/demo.js'
 import { useDailyWebdav } from './lib/use-daily-webdav.js'
+import { useGarminAutoSync } from './components/GarminSync.jsx'
 import { offlineBuild } from './lib/build-caps.js'
 import { hideBoot } from './lib/boot.js'
 import { HashRouter, Routes, Route, Navigate, useNavigate, useLocation, useNavigationType } from 'react-router-dom'
@@ -170,6 +171,8 @@ function Shell() {
   useAnimPacksBoot()
   // Backup to WebDAV (#582): this device's daily copy, when one is set up (lib/webdav-run.js).
   useDailyWebdav(ready && !DEMO && !offlineBuild())
+  // Garmin Connect sync (components/GarminSync.jsx): only when the server has a key for this profile.
+  useGarminAutoSync()
   // A circuit's clock that was running before a reload carries on from where it is now.
   useEffect(() => { if (!ready) return; wireCircuit(); restoreCircuit() }, [ready])
   // Back from "Sign in with OpenRouter" on the admin card (lib/openrouter-signin.js): the code in

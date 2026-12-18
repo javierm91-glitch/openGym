@@ -43,6 +43,7 @@ import { stampPut, highestStamp } from './sync-stamps.js';
 import { atomicWrite as durableWrite } from './durable.js';
 import { ipv6Groups, guardedLookup, pushEndpointError, MAX_PUSH_ENDPOINT, outboundLookup } from './net-guard.js';
 import { createIntegrations } from './integrations/index.js';
+import { createGarmin, garminRoutes } from './garmin.js';
 import { integrationRoutes } from './integrations/routes.js';
 import { buildIcs } from './integrations/calendar.js';
 import { deriveKey, seal as sealText, open as openSealed } from './integrations/crypto.js';
@@ -197,6 +198,8 @@ function loadDb() {
   }
 }
 let db = loadDb();
+// Garmin Connect sync (garmin.js): off without GARMIN_API_KEY, and then for one profile only.
+const garmin = createGarmin({ users: () => db.users });
 db.users = db.users || [];
 db.creds = db.creds || [];
 db.subs = db.subs || [];
@@ -2636,6 +2639,8 @@ const routes = {
       // Which integrations this server offers (only to a session, like the Coach block). Absent
       // with INTEGRATIONS unset, which is how the app knows to show the server cards as off.
       ...(readSession(req) && integrations.publicConfig() ? { integrations: integrations.publicConfig() } : {}),
+      // Garmin Connect sync: only to the one profile the instance's key belongs to (garmin.js).
+      ...(garmin.allowed(readSession(req)?.id) ? { garmin: true } : {}),
       // Trainers and studios (docs/TRAINERS.md): only to a session and only when on, so the app
       // shows no trace of the feature anywhere else.
       // `roles` decides whether the app shows the trainer dashboard; every route checks again anyway.
@@ -3659,6 +3664,10 @@ const routes = {
   // integrations/routes.js, handed the same helpers. With INTEGRATIONS unset they answer an empty
   // list (GET) or 404 "off", so the routes exist on every server and the app can tell.
   ...integrationRoutes({ json, readBody, readSession, hub: integrations, audit, origin: APP_ORIGIN }),
+
+  /* ---------- Garmin Connect sync ---------- */
+  // garmin.js; with GARMIN_API_KEY unset they answer 404 'garmin-off'.
+  ...garminRoutes({ json, readSession, garmin }),
 
   /* ---------- trainers, gym leads, studios ---------- */
   // trainers/routes.js. Every decision about another profile is permissions.js; with TRAINERS

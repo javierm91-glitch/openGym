@@ -168,6 +168,10 @@ tags:
       links, which let another device of the same person add a passkey of its own.
   - name: data
     description: Per-user state sync (the whole app state as one JSON blob)
+  - name: garmin
+    description: >-
+      Garmin Connect sync through Garmin's Personal API (`GARMIN_API_KEY`). Every route here
+      is a 404 `garmin-off` unless the server has a key and the caller is the profile it is for.
   - name: push
     description: Web Push (VAPID) subscriptions, rest-timer and test pushes
   - name: activity
@@ -373,6 +377,12 @@ paths:
                     properties:
                       providers: { type: array, items: { type: string }, example: [webhook] }
                       lan: { type: boolean, const: true }
+                  garmin:
+                    type: boolean
+                    const: true
+                    description: >-
+                      Present for the one signed-in profile that may use the server's
+                      GARMIN_API_KEY (GARMIN_UID, or the only profile on the instance).
               examples:
                 anonymous: { value: { invite_only: true, allow_guest: false } }
                 signedInNoCoach: { value: { invite_only: true, allow_guest: false, coach: null } }
@@ -3273,6 +3283,57 @@ paths:
               schema: { $ref: '#/components/schemas/Ok' }
         '401': { $ref: '#/components/responses/Unauthorized' }
 
+  /api/garmin/activities:
+    get:
+      tags: [garmin]
+      operationId: listGarminActivities
+      summary: The caller's rides, runs and hikes on Garmin Connect
+      description: |
+        Read from Garmin's Personal API with the server's key. Other sports are left out.
+        `since` (YYYY-MM-DD) defaults to 30 days ago and goes back a year at most.
+      parameters:
+        - { name: since, in: query, required: false, schema: { type: string, format: date } }
+      responses:
+        '200':
+          description: The activities, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  activities:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string, example: '17345678901' }
+                        sport: { type: string, enum: [ride, run, hike] }
+                        at: { type: integer, description: Start, epoch ms }
+                        type: { type: string, example: road_biking }
+                        title: { type: string }
+                        min: { type: [integer, 'null'] }
+                        km: { type: [number, 'null'] }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { description: Garmin sync is off for this caller (`garmin-off`). }
+        '429': { description: Garmin asked to slow down (`garmin-busy`). }
+        '502': { description: 'Garmin refused the key (`garmin-key`) or could not be read (`garmin-http`).' }
+  /api/garmin/fit:
+    get:
+      tags: [garmin]
+      operationId: getGarminFit
+      summary: The original .FIT file of one Garmin activity
+      parameters:
+        - { name: id, in: query, required: true, schema: { type: string, pattern: '^[0-9]{1,20}$' } }
+      responses:
+        '200':
+          description: The .FIT bytes, unzipped.
+          content:
+            application/vnd.ant.fit:
+              schema: { type: string, format: binary }
+        '400': { description: Not an activity id. }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { description: Garmin sync is off for this caller, or Garmin has no such activity. }
+        '502': { description: Garmin could not be read. }
   /api/integrations:
     get:
       tags: [integrations]
