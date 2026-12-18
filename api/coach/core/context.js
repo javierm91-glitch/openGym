@@ -246,3 +246,70 @@ export function rotationOf(S) {
   const at = Number.isInteger(r.at) && r.at >= 0 ? r.at % seq.length : 0;
   return { sequence: seq, next: seq[at] };
 }
+
+/* ---------- rides: road cycling around the gym ----------
+ * S.activities (frontend/src/lib/activities.js) holds rides, runs and the rest, keyed by id, one
+ * stamped entry each; a cleared one is `{ _ts }`. Only rides are read here: a heavy leg day the day
+ * before a long ride, or the day after one, is the call this block lets the Coach make.
+ *
+ * Duration and distance are what every ride has today. Power and heart rate are read when an entry
+ * carries them, under the names the FIT and GPX import writes (`avgW` average and `np` normalized
+ * power, `avgHr` and `maxHr` heart rate, `avgCad` cadence, `elevUpM` metres climbed, `movMin` moving
+ * minutes, `indoor` for a trainer ride). Each is bounded and left out when absent; the route, the
+ * track and anything else on the entry never leave.
+ */
+export const MAX_RIDES = 10;
+const RIDE_LIM = { movMin: 24 * 60, avgW: 2000, np: 2000, avgHr: 250, maxHr: 250, avgCad: 250, elevUpM: 10000 };
+
+function readRide(e) {
+  if (!isMap(e) || e.sport !== 'ride' || typeof e.d !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(e.d)) return null;
+  const min = Math.round(fin(e.min));
+  if (!(min >= 1)) return null;
+  const r = { d: e.d, min: Math.min(24 * 60, min) };
+  const km = fin(e.km);
+  if (km > 0 && km < 1000) r.km = r1(km);
+  for (const [k, max] of Object.entries(RIDE_LIM)) {
+    const n = fin(e[k]);
+    if (n > 0 && n <= max) r[k] = Math.round(n);
+  }
+  if (e.indoor === true) r.indoor = true;
+  return r;
+}
+
+const sumUp = rides => {
+  const out = { n: rides.length, min: 0, km: 0 };
+  for (const r of rides) { out.min += r.min; out.km += r.km || 0; }
+  out.km = r1(out.km);
+  return out;
+};
+
+/**
+ * Ride load around today, or null when there was no ride in four weeks:
+ *   { last7: { n, min, km }, weeklyAvg: { n, min, km } over 4 weeks, daysSince,
+ *     usualDays: weekdays (0 Sunday) ridden at least twice in 4 weeks,
+ *     recent: the last rides of the 14 days, newest first, each { d, min, km?, movMin?, avgW?, np?, avgHr?, maxHr?, avgCad?, elevUpM?, indoor? } }
+ * Rides dated after today (a planned one, a wrong clock) are left out.
+ */
+export function ridesOf(S, now) {
+  const end = Number.isFinite(now) ? now : Date.now();
+  const today = iso(end), from28 = iso(end - 28 * DAY), from14 = iso(end - 14 * DAY), from7 = iso(end - 7 * DAY);
+  const rides = Object.values(isMap(S?.activities) ? S.activities : {})
+    .map(readRide)
+    .filter(r => r && r.d >= from28 && r.d <= today)
+    .sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
+  if (!rides.length) return null;
+  const all = sumUp(rides);
+  const days = new Map();
+  for (const d of new Set(rides.map(r => r.d))) {
+    const wd = new Date(d + 'T12:00:00Z').getUTCDay();
+    days.set(wd, (days.get(wd) || 0) + 1);
+  }
+  const usualDays = [...days].filter(([, n]) => n >= 2).map(([wd]) => wd).sort((a, b) => a - b);
+  return {
+    last7: sumUp(rides.filter(r => r.d >= from7)),
+    weeklyAvg: { n: r1(all.n / 4), min: Math.round(all.min / 4), km: r1(all.km / 4) },
+    daysSince: Math.round((Date.parse(today + 'T12:00:00Z') - Date.parse(rides[0].d + 'T12:00:00Z')) / DAY),
+    ...(usualDays.length ? { usualDays } : {}),
+    recent: rides.filter(r => r.d >= from14).slice(0, MAX_RIDES)
+  };
+}
