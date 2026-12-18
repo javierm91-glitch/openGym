@@ -12,7 +12,7 @@
  */
 import { glyphStr } from './glyphs.js';
 import { LIBRARY, LIB_BY_ID, libraryHas, libraryName, librarySlice, swapSlice, isStretch, MAX_LIBRARY, ownsNoDumbbells, gymMachines } from './library.js';
-import { muscleLoad, gymOf, challengesOf, recordsOf, measurementsOf, healthOf, rotationOf } from './context.js';
+import { muscleLoad, gymOf, challengesOf, recordsOf, measurementsOf, healthOf, rotationOf, ridesOf } from './context.js';
 import { shareOf } from './categories.js';
 import { asksForBodyweight, cleanHits } from './routine-library.js';
 
@@ -670,6 +670,9 @@ export function build(S, opts = {}) {
     if (gym) p.gym = gym;
     const challenges = opts.kind === 'review' || opts.kind === 'ask' ? challengesOf(S, now) : null;
     if (challenges) p.challenges = challenges;
+    // Road rides (core/context.js ridesOf), so leg days land around the bike and not on top of it.
+    const rides = ridesOf(S, now);
+    if (rides) p.rides = rides;
   }
   // The switchable categories (core/categories.js OPTIONAL_CATEGORIES): strength trends, body
   // measurements and, only when switched on, health. A review and a question read them; the loop
