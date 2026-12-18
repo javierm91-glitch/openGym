@@ -17,6 +17,7 @@ import { lifetimeTotals, likenessOf } from '../lib/lifetime.js'
 import { LB_KG } from '../lib/units.js'
 import CardioWeekCard from '../components/CardioWeek.jsx'
 import RidesCard from '../components/RidesCard.jsx'
+import { useGarminOn } from '../components/GarminSync.jsx'
 import { detailedRides } from '../components/RideDetail.jsx'
 import { bwSheet, goalSheet, calendarSheet, dayOverrideSheet, workoutDetailSheet, exerciseHistorySheet, WorkoutRow, bwDeltaColor, weighInsSheet } from '../sheets.jsx'
 import LineChart from '../components/LineChart.jsx'
@@ -603,6 +604,7 @@ export default function Stats() {
   const S = countedS(logS)
   const logged = logS.workouts || []
   const photoUser = useStore(s => s.user)
+  const garminOn = useGarminOn()
   const photoConfig = useStore(s => s.config)
   const [range, setRange] = useState(90)
   // Plan's "Weekly muscle volume" row lands here (/stats?focus=weekly-volume): the Muscles card
@@ -1101,7 +1103,7 @@ export default function Stats() {
       // Cardio minutes a week, with a goal if you set one (D#84).
       { id: 'cardio', node: workouts.length > 0 && <CardioWeekCard S={S} /> },
       // Rides with a route or a power/heart-rate track (road bike, FIT/GPX import).
-      { id: 'rides', node: detailedRides(S, 1).length > 0 && <RidesCard S={S} /> },
+      { id: 'rides', node: (detailedRides(S, 1).length > 0 || garminOn) && <RidesCard S={S} /> },
       { id: 'activity', node: <div className="card">
       <SeasonDeco spot="stats-heatmap" />
       <h2>{t('Activity (last 12 months)')}</h2>
