@@ -42,6 +42,8 @@ export const PAGES = {
     { id: 'challenges', label: 'Challenges', group: 'overview', needs: 'motivation' },
     { id: 'dailyform', label: 'Daily form', group: 'overview', needs: 'health' },
     { id: 'cardio', label: 'Cardio', group: 'overview' },
+    // Rides from a FIT/GPX file, each opening its map and charts (components/RideDetail.jsx).
+    { id: 'rides', label: 'Rides', group: 'overview' },
     { id: 'activity', label: 'Activity', group: 'overview' },
     { id: 'recent', label: 'Recent workouts', group: 'overview' },
     { id: 'bodyweight', label: 'Body weight', group: 'body', needs: 'body' },
