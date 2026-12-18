@@ -255,6 +255,7 @@ export default {
   "{0} protein meals a day": "{0} وعده پروتئینی در روز",
   "{0} activity imported": "{0} فعالیت وارد شد",
   "{0} activities imported": "{0} فعالیت وارد شد",
+  "Existing activities updated from the file: {0}": "فعالیت‌های موجود از فایل به‌روز شد: {0}",
   "{0} day logged in openNutrition": "{0} روز ثبت‌شده در openNutrition",
   "{0} days logged in openNutrition": "{0} روز ثبت‌شده در openNutrition",
   "Run": "دویدن",

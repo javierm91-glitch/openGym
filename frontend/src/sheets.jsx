@@ -142,7 +142,8 @@ import { streakWeeks } from './lib/streak-explain.js'
 import { gymNoteText, withGymNote } from './lib/journal.js'
 import { recoveryDays, recoveryOn } from './lib/recovery-sessions.js'
 import { recoverySheet, RecoveryRow } from './components/RecoverySheet.jsx'
-import { activityDays, activitiesOn, mergeImportedActivities } from './lib/activities.js'
+import { activityDays, activitiesOn, mergeImportedActivities, mergeRideImports } from './lib/activities.js'
+import { activityFromRideFile } from './lib/ride-file.js'
 import { activitySheet, ActivityRow } from './components/ActivitySheet.jsx'
 import { StreakSummary, StreakLegend, WeekMark, WeekNote } from './components/StreakCalendar.jsx'
 import { copyText } from './lib/clipboard.js'
@@ -743,8 +744,36 @@ function ImportChoicesFor({ parsed, plans, bounds, choices, setChoices, st, extr
     onLibrary={cb => { const picker = exercisePicker(ex => { picker.close(); cb(ex) }, { title: t('Pick from the library'), actionIcon: 'check' }) }} />
 }
 
-/** Read a CSV/XML/JSON export, then show what it would do. */
+/**
+ * Rides, runs and hikes from .fit or .gpx files (a Garmin, Wahoo or Strava export), read and
+ * merged straight away: each file is one session, so there is nothing to check first. A session
+ * already here from Health Connect or Apple Health gets the file's power, heart rate and route.
+ */
+export const isRideFile = f => /\.(fit|gpx)$/i.test(String(f?.name || ''))
+export async function importRideFiles(files) {
+  const list = []
+  let unreadable = 0
+  for (const f of files) {
+    try {
+      const a = activityFromRideFile(new Uint8Array(await f.arrayBuffer()))
+      if (a.error) { if (a.error === 'unreadable') unreadable++; continue }
+      list.push(a)
+    } catch { unreadable++ }
+  }
+  if (!list.length) { toast(unreadable ? t('Could not read that file') : t('Nothing to import from that file')); return }
+  let res
+  update(s => { res = mergeRideImports(s, list) })
+  toast([
+    res.added ? tn('{0} activity imported', '{0} activities imported', res.added) : '',
+    res.enriched ? t('Existing activities updated from the file: {0}', res.enriched) : '',
+  ].filter(Boolean).join(' · ') || t('Nothing new to import'))
+}
+
+/** Read a CSV/XML/JSON export, then show what it would do. A list of files is ride files. */
 export function importFromApp(file, onDone) {
+  const files = Array.isArray(file) ? file : [file]
+  if (files.length && files.every(isRideFile)) { importRideFiles(files).then(() => onDone && onDone()); return }
+  file = files[0]
   const rd = new FileReader()
   rd.onload = () => {
     let parsed

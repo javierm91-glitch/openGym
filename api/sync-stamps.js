@@ -74,7 +74,9 @@ const OWN_MERGE = new Set([
 const PER_KEY = new Set(['week', 'dayPlan', 'dayPlanIds', 'exNotes', 'barWeights', 'exAliases', 'exShownName', 'programmes', 'modules', 'bandEx']);
 // The maps whose every entry carries its own edit time (sync-merge.js STAMPED_MAPS): merged per
 // key by the app, so never stamped here as a whole setting. dayNotes is a note per day off,
-// dayPhotos a progress photo filed under a day (#557), one entry per photo.
+// dayPhotos a progress photo filed under a day (#557), one entry per photo. activities is a run
+// or a ride; a ride from a file carries its power, heart rate, route and track inside its entry
+// (frontend lib/ride-track.js) and so travels whole with it, untouched here.
 export const STAMPED_MAPS = ['balanceOverrides', 'loadKind', 'plates', 'dbLoad', 'dumbbells', 'stackWeights', 'exUnit', 'dayNotes', 'dayPhotos', 'exMerged', 'exGym', 'sessionTargets', 'exMedia', 'recoverySessions', 'gymNotes', 'journalFolders', 'dayForm', 'activities'];
 const ENTRY_META = new Set(['id', '_ts', '_f', '_u']);
 const ENTRY_LISTS = ['routines', 'customEx', 'equipProfiles', 'gymCards', 'workouts'];

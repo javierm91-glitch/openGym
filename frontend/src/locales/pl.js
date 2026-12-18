@@ -255,6 +255,7 @@ export default {
   "{0} protein meals a day": "Posiłki białkowe dziennie: {0}",
   "{0} activity imported": "Zaimportowano {0} aktywność",
   "{0} activities imported": {"one": "Zaimportowano {0} aktywność", "few": "Zaimportowano {0} aktywności", "many": "Zaimportowano {0} aktywności", "other": "Zaimportowano {0} aktywności"},
+  "Existing activities updated from the file: {0}": "Istniejące aktywności uzupełnione z pliku: {0}",
   "{0} day logged in openNutrition": "{0} dzień zapisany w openNutrition",
   "{0} days logged in openNutrition": {"one": "{0} dzień zapisany w openNutrition", "few": "{0} dni zapisane w openNutrition", "many": "{0} dni zapisanych w openNutrition", "other": "{0} dnia zapisanego w openNutrition"},
   "Run": "Bieganie",

@@ -1310,8 +1310,8 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       </Section>
       <input ref={fileRef} type="file" accept=".json,.zip,application/json,application/zip" style={{ display: 'none' }} onChange={doImport} />
       {/* Reset after reading so picking the same file twice still fires onChange. */}
-      <input ref={importRef} type="file" accept=".csv,.xml,.json,text/csv,text/xml,application/json" style={{ display: 'none' }}
-        onChange={ev => { const f = ev.target.files[0]; if (f) importFromApp(f); ev.target.value = '' }} />
+      <input ref={importRef} type="file" accept=".csv,.xml,.fit,.gpx,.json,text/csv,text/xml,application/json" multiple style={{ display: 'none' }}
+        onChange={ev => { const fs = [...ev.target.files]; if (fs.length) importFromApp(fs.length > 1 ? fs : fs[0]); ev.target.value = '' }} />
     </>,
 
     about: () => <>

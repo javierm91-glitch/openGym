@@ -210,8 +210,8 @@ export default function IntegrationsPage({ android = false, ios = false }) {
     {tokens && <Section footer={t('For AI assistants over MCP, planners and scripts. Each sees only what you tick.')}>
       <Row icon="key" iconTint="var(--purple)" title={t('API tokens')} accessory="chevron" onClick={() => nav('/settings/api-tokens')} />
     </Section>}
-    <input ref={fileRef} type="file" accept=".csv,.xml,text/csv,text/xml" style={{ display: 'none' }}
-      onChange={ev => { const f = ev.target.files[0]; if (f) importFromApp(f); ev.target.value = '' }} />
+    <input ref={fileRef} type="file" accept=".csv,.xml,.fit,.gpx,text/csv,text/xml" multiple style={{ display: 'none' }}
+      onChange={ev => { const fs = [...ev.target.files]; if (fs.length) importFromApp(fs.length > 1 ? fs : fs[0]); ev.target.value = '' }} />
   </>
 }
 

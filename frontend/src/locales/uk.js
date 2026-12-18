@@ -255,6 +255,7 @@ export default {
   "{0} protein meals a day": "Білкових прийомів їжі на день: {0}",
   "{0} activity imported": "Імпортовано {0} активність",
   "{0} activities imported": {"one": "Імпортовано {0} активність", "few": "Імпортовано {0} активності", "many": "Імпортовано {0} активностей", "other": "Імпортовано {0} активності"},
+  "Existing activities updated from the file: {0}": "Наявні активності доповнено з файлу: {0}",
   "{0} day logged in openNutrition": "{0} день із записами в openNutrition",
   "{0} days logged in openNutrition": {"one": "{0} день із записами в openNutrition", "few": "{0} дні із записами в openNutrition", "many": "{0} днів із записами в openNutrition", "other": "{0} дня із записами в openNutrition"},
   "Run": "Біг",
