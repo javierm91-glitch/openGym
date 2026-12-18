@@ -9,6 +9,7 @@ import { SPORTS, SPORT_LABEL, SPORT_ICON, SPORT_PRESETS, ACTIVITY_MIN_MAX, activ
 import DateField from './DateField.jsx'
 import Icon from './Icon.jsx'
 import { Button, Stepper } from './ui.jsx'
+import { opensRideDetail, rideSheet } from './RideDetail.jsx'
 
 // Activities (lib/activities.js): a run, a ride, a padel match. Most arrive by themselves from
 // Apple Health or Health Connect, or from an import; this sheet logs one by hand (web, no watch)
@@ -83,7 +84,7 @@ export const activitySheet = ({ id = null, day = null } = {}) =>
 /** One activity as a list row, the way History lists a workout. */
 export function ActivityRow({ a, showDate = true }) {
   const S = useStore(s => s.S)
-  return <div className="item act-row" data-activity={a.id} {...tappable(() => activitySheet({ id: a.id }))}>
+  return <div className="item act-row" data-activity={a.id} {...tappable(() => (opensRideDetail(a) ? rideSheet(a.id) : activitySheet({ id: a.id })))}>
     <span className="lrow-i act-i" aria-hidden="true" style={{ width: 34, height: 34, borderRadius: 8, fontSize: 19 }}><Icon name={SPORT_ICON[a.sport] || 'flag'} /></span>
     <div className="grow"><div className="tt">{activityName(a, t)}</div>
       <div className="ss">{[showDate ? fmtDate(a.d, true) : null, t('{0} min', a.min), a.km ? distText(S, a.km) : null, a.note].filter(Boolean).join(' · ')}</div></div>
